@@ -1,0 +1,241 @@
+# Parts of speech to count for the Proportion of Function Words metric
+func_pos = [
+    'comp',
+    'conj',
+    'coord',
+    'det:art',
+    'inf',
+    'part',
+    'prep',
+    'qn',
+    'aux',
+    'cop',
+    'mod',
+]
+
+# LLM parameters
+utterance_split = 1
+ipsyn_split = 'category'
+zsl = false
+
+# HuggingFace model-specific parameters
+batch_size = 16
+
+
+# Message history to be used in prompting LLMs
+[[history]]
+role = 'system'
+content = 'You are an expert in linguistics. You will be presented with an utterance followed by a list of IPSYN items. Each IPSYN item will consist of an ID, a linguistic phenomenon, and some examples of the phenomenon. Traverse the list of IPSYN items one-by-one and list the ID if the phenomenon is present in the given utterance. If none of the phenomena are present in the utterance, say NONE. You should not include any other text in your response.'
+
+[[history]]
+role = 'user'
+content = '''
+UTTERANCE: ride on the horse .
+
+IPSYN ITEMS:
+N1: proper, mass, or count noun (e.g. dog, milk, Mommy)
+N2: pronoun or prolocative, excluding modifiers (e.g. I, here, who, mine)
+N3: modifier, including adjectives, possessives, and quantifiers (e.g. his, that boy, hot, any, baby's cup)
+N4: two-word noun phrase - nominal preceded by article or modifier (e.g. my doll, more milk, the one)
+N5: article, used before a noun (e.g. a dolly, the saw, a something, a corn, an apple, a orange)
+N6: two-word noun phrase after verb or preposition (e.g. drive a car, see two cats, is a wrench, it for my Daddy)
+N7: plural suffix (e.g. cats pages mans, milks, grapeses)
+N8: two-word noun phrase before verb (e.g. this one goes in, my turn is next)
+N9: three-word noun phrase - determiner/modifier + modifier + noun (e.g. a bad boy, my new car, very old man, some more milk, little red coat)
+N10: adverb modifying adjective or nominal (e.g. too hot, only four pieces, really cute, pretty good coffee, only me, just him, what else, right here, all ready)
+N11: bound morpheme on noun or adjective other than plural (e.g. tallest, a fixer, unhappy, lockies, babyish)
+'''
+
+[[history]]
+role = 'assistant'
+content = 'N1, N4, N5, N6'
+
+[[history]]
+role = 'user'
+content = '''
+UTTERANCE: &=coughs her .
+
+IPSYN ITEMS:
+V1: verb (e.g. fall, build it, Mommy help)
+V2: particle or preposition (e.g. up, put back, this on, under here)
+V3: prepositional phrase - preposition + noun phrase (e.g. into the truck, at school, of them)
+V4: copula linking two nominals (e.g. he is okay, we is monsters, are you sure?)
+V5: catenative preceding a verb (e.g. haf(ta) eat, s'pose(da) do, gon(na) be, wan(t)(a) go, better get, got(ta) put)
+V6: auxiliary be, do, or have (e.g. she is coming, where does it go?)
+V7: progressive suffix (e.g. sleeping, it's turning, we're soldiering)
+V8: adverb (e.g. now, tomorrow, too, lexical hardly, never, again, already, yet, really)
+V9: modal preceding verb (e.g. I can do it., will you help me?)
+V10: third person singular present tense suffix (e.g. this goes here, he haves no name)
+V11: past tense modal (e.g. could I try?, you shouldn't do that, it might fall)
+V12: regular past tense suffix (e.g. cried, bringed)
+V13: past tense auxiliary (e.g. he was talking, what did you say?, didn't you hear?, I had gotten)
+V14: "medial" adverb (e.g. I just need two, we're almost finished, he really likes it, you're just silly, it's still turning)
+V15: copula, modal, or auxiliary for emphasis or ellipsis (e.g. yes it can, I did say "please", no she doesn't, here it is)
+V16: past tense copula (e.g. they were tired, it was fun, I've been there)
+V17: bound morpheme on verb or on adjective (to make adverb) (e.g. unscrew, unbutton, bravely, recut)
+'''
+
+[[history]]
+role = 'assistant'
+content = 'V1, V10'
+
+[[history]]
+role = 'user'
+content = '''
+UTTERANCE: what do you want him to sell this time ?
+
+IPSYN ITEMS:
+Q1: intonationally marked question (e.g. mine?, want some?)
+Q2: routine do/go or existence/name question or wh- pronoun alone (e.g. what dis?, where he going?, what that called?, why?, who else?)
+Q3: simple negation (e.g. no talk, not yours, can't find it, dunno, not under here, not this fit in)
+Q4: initial wh-pronoun followed by verb (e.g. who made it?, what she wants?, how fix it?
+Q5: negative morpheme between subject and verb (e.g. I not going, you can't have it)
+Q6: wh-question with inverted modal, copula, or auxiliary (e.g. where was that?, what can she do?, how does it open?)
+Q7: negation of copula, modal, or auxiliary (e.g. it doesn't work, aren't you ready?, he might not want any, it'll never fit)
+Q8: yes/no question with inverted modal, copula, or auxiliary (e.g. can I have it?, is she hungry?, d'you want more tea?, does it stand up?)
+Q9: why, when, which, whose (e.g. why?, which one's taller?)
+Q10: tag question (e.g. I'll be the mom, okay?; it goes here, right?; this is fun, isn't it?; I don't need that, do I?)
+Q11: question with negation and inverted copula/auxiliary/modal (e.g. isn't he a neat dragon?, why didn't you say so)
+'''
+
+[[history]]
+role = 'assistant'
+content = 'Q4, Q6'
+
+[[history]]
+role = 'user'
+content = '''
+UTTERANCE: he usually just have [: has] [* m:a] chocolate .
+
+IPSYN ITEMS:
+S1: two-word combination (e.g. lookit Mom, here hammer)
+S2: subject-verb sequence (e.g. monkey fall, it goes there)
+S3: verb-object sequence (e.g. help me, gonna drink coffee)
+S4: subject-verb-object sequence (e.g. I need that, he likes it)
+S5: conjunction (e.g. and me, or a caboose, and then...)
+S6: sentence with two verb phrases (e.g. I like play this, you saw fall out?)
+S7: conjoined phrases (e.g. red and blue, you or me, stands up then falls down)
+S8: infinitive without catenative, marked with to (e.g. I like to swim, want to feed her?)
+S9: let/make/help/watch introducer (e.g. let's play this, le' me do it, help it stand up, make her be quiet)
+S10: adverbial conjunction (e.g. 'cause, but not this one, if...then, so, after, unless, until, as soon as)
+S11: propositional complement (e.g. I know you broke it, d'ya think she's wet?)
+S12: conjoined sentences (e.g. I'll start it then you can finish, sit over there and read that book, I keep this when you go home)
+S13: wh-clause (e.g. here's where it went, tell me if it hurts, look at what's under here)
+S14: bitransitive predicate (e.g. read me the book, read the book to me, i give her tea, i give tea to her, i made you coffee, i made coffee for you)
+S15: sentence with three or more verb phrases (e.g. she told them to hurry so they'll run, they're cold and they want to come inside)
+S16: relative clause, marked or unmarked (e.g. find the one that fits in here, it's like the kind we have in school)
+S17: infinitive clause with new subject (e.g. I need you to help, want me to fix it?)
+S18: gerund (e.g. I can reach without using the stool, this is for hammering, hammering is fun, I make noise (by) hammering)
+S19: front or center-embedded subordinate clause (e.g. the one I like best is the Daddy doll, after it rains there's puddles)
+S20: passive construction or tag comment/intrusion (e.g. he's the prince, I imagine; does that fit here, d'ya think?; and this, I guess, goes on top)
+'''
+
+[[history]]
+role = 'assistant'
+content = 'S1, S2, S3, S4'
+
+[[history]]
+role = 'user'
+content = '''
+UTTERANCE: nope .
+
+IPSYN ITEMS:
+N1: proper, mass, or count noun (e.g. dog, milk, Mommy)
+N2: pronoun or prolocative, excluding modifiers (e.g. I, here, who, mine)
+N3: modifier, including adjectives, possessives, and quantifiers (e.g. his, that boy, hot, any, baby's cup)
+N4: two-word noun phrase - nominal preceded by article or modifier (e.g. my doll, more milk, the one)
+N5: article, used before a noun (e.g. a dolly, the saw, a something, a corn, an apple, a orange)
+N6: two-word noun phrase after verb or preposition (e.g. drive a car, see two cats, is a wrench, it for my Daddy)
+N7: plural suffix (e.g. cats pages mans, milks, grapeses)
+N8: two-word noun phrase before verb (e.g. this one goes in, my turn is next)
+N9: three-word noun phrase - determiner/modifier + modifier + noun (e.g. a bad boy, my new car, very old man, some more milk, little red coat)
+N10: adverb modifying adjective or nominal (e.g. too hot, only four pieces, really cute, pretty good coffee, only me, just him, what else, right here, all ready)
+N11: bound morpheme on noun or adjective other than plural (e.g. tallest, a fixer, unhappy, lockies, babyish)
+'''
+
+[[history]]
+role = 'assistant'
+content = 'NONE'
+
+[[history]]
+role = 'user'
+content = '''
+UTTERANCE: {}
+
+IPSYN ITEMS:
+{}
+'''
+
+
+# IPSyn specification to be used in prompting LLMs
+[ipsyn]
+noun_phrases = '''
+N1: proper, mass, or count noun (e.g. dog, milk, Mommy)
+N2: pronoun or prolocative, excluding modifiers (e.g. I, here, who, mine)
+N3: modifier, including adjectives, possessives, and quantifiers (e.g. his, that boy, hot, any, baby's cup)
+N4: two-word noun phrase - nominal preceded by article or modifier (e.g. my doll, more milk, the one)
+N5: article, used before a noun (e.g. a dolly, the saw, a something, a corn, an apple, a orange)
+N6: two-word noun phrase after verb or preposition (e.g. drive a car, see two cats, is a wrench, it for my Daddy)
+N7: plural suffix (e.g. cats pages mans, milks, grapeses)
+N8: two-word noun phrase before verb (e.g. this one goes in, my turn is next)
+N9: three-word noun phrase - determiner/modifier + modifier + noun (e.g. a bad boy, my new car, very old man, some more milk, little red coat)
+N10: adverb modifying adjective or nominal (e.g. too hot, only four pieces, really cute, pretty good coffee, only me, just him, what else, right here, all ready)
+N11: bound morpheme on noun or adjective other than plural (e.g. tallest, a fixer, unhappy, lockies, babyish)'
+'''
+
+verb_phrases = '''
+V1: verb (e.g. fall, build it, Mommy help)
+V2: particle or preposition (e.g. up, put back, this on, under here)
+V3: prepositional phrase - preposition + noun phrase (e.g. into the truck, at school, of them)
+V4: copula linking two nominals (e.g. he is okay, we is monsters, are you sure?)
+V5: catenative preceding a verb (e.g. haf(ta) eat, s'pose(da) do, gon(na) be, wan(t)(a) go, better get, got(ta) put)
+V6: auxiliary be, do, or have (e.g. she is coming, where does it go?)
+V7: progressive suffix (e.g. sleeping, it's turning, we're soldiering)
+V8: adverb (e.g. now, tomorrow, too, lexical hardly, never, again, already, yet, really)
+V9: modal preceding verb (e.g. I can do it., will you help me?)
+V10: third person singular present tense suffix (e.g. this goes here, he haves no name)
+V11: past tense modal (e.g. could I try?, you shouldn't do that, it might fall)
+V12: regular past tense suffix (e.g. cried, bringed)
+V13: past tense auxiliary (e.g. he was talking, what did you say?, didn't you hear?, I had gotten)
+V14: "medial" adverb (e.g. I just need two, we're almost finished, he really likes it, you're just silly, it's still turning)
+V15: copula, modal, or auxiliary for emphasis or ellipsis (e.g. yes it can, I did say "please", no she doesn't, here it is)
+V16: past tense copula (e.g. they were tired, it was fun, I've been there)
+V17: bound morpheme on verb or on adjective (to make adverb) (e.g. unscrew, unbutton, bravely, recut)'
+'''
+
+questions_and_negations = '''
+Q1: intonationally marked question (e.g. mine?, want some?)
+Q2: routine do/go or existence/name question or wh- pronoun alone (e.g. what dis?, where he going?, what that called?, why?, who else?)
+Q3: simple negation (e.g. no talk, not yours, can't find it, dunno, not under here, not this fit in)
+Q4: initial wh-pronoun followed by verb (e.g. who made it?, what she wants?, how fix it?)
+Q5: negative morpheme between subject and verb (e.g. I not going, you can't have it)
+Q6: wh-question with inverted modal, copula, or auxiliary (e.g. where was that?, what can she do?, how does it open?)
+Q7: negation of copula, modal, or auxiliary (e.g. it doesn't work, aren't you ready?, he might not want any, it'll never fit)
+Q8: yes/no question with inverted modal, copula, or auxiliary (e.g. can I have it?, is she hungry?, d'you want more tea?, does it stand up?)
+Q9: why, when, which, whose (e.g. why?, which one's taller?)
+Q10: tag question (e.g. I'll be the mom, okay?; it goes here, right?; this is fun, isn't it?; I don't need that, do I?)
+Q11: question with negation and inverted copula/auxiliary/modal (e.g. isn't he a neat dragon?, why didn't you say so)'
+'''
+
+sentence_structures = '''
+S1: two-word combination (e.g. lookit Mom, here hammer)
+S2: subject-verb sequence (e.g. monkey fall, it goes there)
+S3: verb-object sequence (e.g. help me, gonna drink coffee)
+S4: subject-verb-object sequence (e.g. I need that, he likes it)
+S5: conjunction (e.g. and me, or a caboose, and then...)
+S6: sentence with two verb phrases (e.g. I like play this, you saw fall out?)
+S7: conjoined phrases (e.g. red and blue, you or me, stands up then falls down)
+S8: infinitive without catenative, marked with to (e.g. I like to swim, want to feed her?)
+S9: let/make/help/watch introducer (e.g. let's play this, le' me do it, help it stand up, make her be quiet)
+S10: adverbial conjunction (e.g. 'cause, but not this one, if...then, so, after, unless, until, as soon as)
+S11: propositional complement (e.g. I know you broke it, d'ya think she's wet?)
+S12: conjoined sentences (e.g. I'll start it then you can finish, sit over there and read that book, I keep this when you go home)
+S13: wh-clause (e.g. here's where it went, tell me if it hurts, look at what's under here)
+S14: bitransitive predicate (e.g. read me the book, read the book to me, i give her tea, i give tea to her, i made you coffee, i made coffee for you)
+S15: sentence with three or more verb phrases (e.g. she told them to hurry so they'll run, they're cold and they want to come inside)
+S16: relative clause, marked or unmarked (e.g. find the one that fits in here, it's like the kind we have in school)
+S17: infinitive clause with new subject (e.g. I need you to help, want me to fix it?)
+S18: gerund (e.g. I can reach without using the stool, this is for hammering, hammering is fun, I make noise (by) hammering)
+S19: front or center-embedded subordinate clause (e.g. the one I like best is the Daddy doll, after it rains there's puddles)
+S20: passive construction or tag comment/intrusion (e.g. he's the prince, I imagine; does that fit here, d'ya think?; and this, I guess, goes on top)'
+'''
